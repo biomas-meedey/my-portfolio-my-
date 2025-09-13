@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busari Mariam - Web Developer Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- AOS (Animate on Scroll) Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #111827; /* Dark background */
+            color: #E5E7EB; /* Light text */
+        }
+        /* Custom scrollbar for a modern look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3B82F6; /* Accent color */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563EB;
+        }
+        /* Style for the particles.js background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+        /* Style for the sticky header on scroll */
+        .header-scrolled {
+            background-color: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        /* Animation for skill bars */
+        .skill-bar-fill {
+            transition: width 1.5s ease-in-out;
+        }
+        /* Project card hover effect */
+        .project-card .overlay {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .project-card:hover .overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="leading-normal tracking-normal">
+
+    <!-- Particles.js container -->
+    <div id="particles-js"></div>
+
+    <!-- Header & Navigation -->
+    <header id="header" class="fixed w-full z-30 top-0 text-white transition-all duration-300">
+        <div class="w-full container mx-auto flex flex-wrap items-center justify-between mt-0 py-4 px-6">
+            <div class="pl-4 flex items-center">
+                <a class="text-white no-underline hover:no-underline font-bold text-2xl lg:text-3xl" href="#">
+                    <i class="fas fa-code text-blue-500"></i> Busari Mariam
+                </a>
+            </div>
+            <div class="block lg:hidden pr-4">
+                <button id="nav-toggle" class="flex items-center p-1 text-blue-500 hover:text-gray-100 focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
+                    <i class="fas fa-bars fa-lg"></i>
+                </button>
+            </div>
+            <nav id="nav-content" class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden lg:mt-0 bg-gray-900 lg:bg-transparent text-center p-4 lg:p-0 z-20">
+                <ul class="list-reset lg:flex justify-end flex-1 items-center">
+                    <li class="mr-3"><a class="nav-link inline-block py-2 px-4 text-white font-bold no-underline hover:text-blue-500 transition-colors duration-300" href="#home">Home</a></li>
+                    <li class="mr-3"><a class="nav-link inline-block text-gray-300 no-underline hover:text-blue-500 hover:text-underline py-2 px-4" href="#about">About</a></li>
+                    <li class="mr-3"><a class="nav-link inline-block text-gray-300 no-underline hover:text-blue-500 hover:text-underline py-2 px-4" href="#projects">Projects</a></li>
+                    <li class="mr-3"><a class="nav-link inline-block text-gray-300 no-underline hover:text-blue-500 hover:text-underline py-2 px-4" href="#services">Services</a></li>
+                    <li class="mr-3"><a class="nav-link inline-block text-gray-300 no-underline hover:text-blue-500 hover:text-underline py-2 px-4" href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="h-screen flex items-center justify-center text-center">
+            <div class="container mx-auto px-6">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4" data-aos="fade-down">
+                    Hi, I'm <span class="text-blue-500">Busari Mariam</span>
+                </h1>
+                <p class="text-lg md:text-2xl text-gray-300 mb-8" data-aos="fade-up" data-aos-delay="200">
+                    A Passionate Web Developer Crafting Modern Digital Experiences.
+                </p>
+                <a href="#projects" class="bg-blue-500 text-white font-bold rounded-full py-3 px-8 shadow-lg uppercase tracking-wider hover:bg-blue-600 transition-all duration-300 transform hover:scale-105" data-aos="zoom-in" data-aos-delay="400">
+                    View My Work
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-gray-900/50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-12" data-aos="fade-up">About Me</h2>
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="lg:w-1/3" data-aos="fade-right">
+                        <img src="image.jpg" alt="John Doe" class="rounded-full shadow-2xl mx-auto border-4 border-blue-500">
+                    </div>
+                    <div class="lg:w-2/3 text-lg" data-aos="fade-left" data-aos-delay="200">
+                        <p class="mb-4">Hello! Busari Mariam, a dedicated web developer with a passion for creating beautiful, functional, and user-centric websites. My journey into web development started years ago, and since then, I've been honing my skills in front-end and back-end technologies.</p>
+                        <p class="mb-6">I thrive on turning complex problems into simple, elegant solutions. I'm passionate about clean code, responsive design, and pushing the boundaries of what's possible on the web.</p>
+                        <h3 class="text-2xl font-bold mb-4 text-blue-400">My Skills</h3>
+                        <div id="skills-container" class="space-y-4">
+                            <!-- Skills will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-12" data-aos="fade-up">My Projects</h2>
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project cards will be dynamically added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-20 bg-gray-900/50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-12" data-aos="fade-up">Services I Offer</h2>
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-center">
+                    <!-- Services will be dynamically added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-12" data-aos="fade-up">Get in Touch</h2>
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <div class="lg:w-1/2" data-aos="fade-right">
+                        <form id="contact-form" class="space-y-6 bg-gray-800 p-8 rounded-lg shadow-xl">
+                            <input type="text" placeholder="Your Name" class="w-full p-3 bg-gray-700 rounded-md border border-gray-600 focus:outline-none focus:border-blue-500 transition-colors">
+                            <input type="email" placeholder="Your Email" class="w-full p-3 bg-gray-700 rounded-md border border-gray-600 focus:outline-none focus:border-blue-500 transition-colors">
+                            <textarea placeholder="Your Message" rows="5" class="w-full p-3 bg-gray-700 rounded-md border border-gray-600 focus:outline-none focus:border-blue-500 transition-colors"></textarea>
+                            <button type="submit" class="w-full bg-blue-500 text-white font-bold rounded-md py-3 px-8 shadow-lg uppercase tracking-wider hover:bg-blue-600 transition-all duration-300 transform hover:scale-105">Send Message</button>
+                        </form>
+                    </div>
+                    <div class="lg:w-1/2" data-aos="fade-left" data-aos-delay="200">
+                         <div class="bg-gray-800 p-8 rounded-lg shadow-xl h-full">
+                            <h3 class="text-2xl font-bold mb-4 text-blue-400">Contact Information</h3>
+                            <p class="mb-4 text-lg">Feel free to reach out via email, phone, or social media. I'm always open to discussing new projects, creative ideas, or opportunities to be part of an amazing team.</p>
+                            <div class="space-y-3 text-lg">
+                                <p><i class="fas fa-envelope mr-3 text-blue-500"></i> busarimariam858@gmail.com</p>
+                                <p><i class="fas fa-phone mr-3 text-blue-500"></i> +234 916 833 0614</p>
+                            </div>
+                            <div class="mt-6">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.375685834863!2d3.349942674993437!3d6.600155093392817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b9228fa2a165f%3A0x8bd1a7d6e1d87523!2sIkeja%2C%20Lagos!5e0!3m2!1sen!2sng!4v1726117325514!5m2!1sen!2sng" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="rounded-md"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex justify-center mb-6">
+                <a href="#" class="mx-3 text-gray-400 hover:text-blue-500 transition-colors duration-300"><i class="fab fa-github fa-2x"></i></a>
+                <a href="#" class="mx-3 text-gray-400 hover:text-blue-500 transition-colors duration-300"><i class="fab fa-linkedin fa-2x"></i></a>
+                <a href="#" class="mx-3 text-gray-400 hover:text-blue-500 transition-colors duration-300"><i class="fab fa-instagram fa-2x"></i></a>
+                <a href="busarimariam858@gmail.com" class="mx-3 text-gray-400 hover:text-blue-500 transition-colors duration-300"><i class="fas fa-envelope fa-2x"></i></a>
+                <a href="tel:+1234567890" class="mx-3 text-gray-400 hover:text-blue-500 transition-colors duration-300"><i class="fas fa-phone fa-2x"></i></a>
+            </div>
+            <div class="text-center text-gray-500">
+                <p>&copy; 2025 Busari Mariam. All Rights Reserved.</p>
+                <p>Designed & Built with <i class="fas fa-heart text-red-500"></i></p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Project Modal -->
+    <div id="project-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50 hidden">
+        <div id="modal-content" class="bg-gray-800 rounded-lg shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto relative" data-aos="zoom-in">
+            <button id="modal-close" class="absolute top-4 right-4 text-gray-400 hover:text-white text-3xl">&times;</button>
+            <img id="modal-image" src="" alt="Project Image" class="w-full h-64 object-cover rounded-t-lg">
+            <div class="p-8">
+                <h3 id="modal-title" class="text-3xl font-bold mb-2 text-blue-400"></h3>
+                <div id="modal-tags" class="mb-4"></div>
+                <p id="modal-description" class="text-lg"></p>
+                <div class="mt-6 flex gap-4">
+                    <a id="modal-live-link" href="#" target="_blank" class="bg-blue-500 text-white font-bold rounded-md py-2 px-6 shadow-lg uppercase tracking-wider hover:bg-blue-600 transition-all duration-300">Live Demo</a>
+                    <a id="modal-repo-link" href="#" target="_blank" class="bg-gray-600 text-white font-bold rounded-md py-2 px-6 shadow-lg uppercase tracking-wider hover:bg-gray-500 transition-all duration-300">GitHub Repo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- DATA ---
+            const skillsData = [
+                { name: 'HTML5 & CSS3', level: 95, icon: 'fab fa-html5' },
+                { name: 'JavaScript (ES6+)', level: 90, icon: 'fab fa-js-square' },
+                { name: 'React & Next.js', level: 85, icon: 'fab fa-react' },
+                // ---{ name: 'Node.js & Express', level: 75, icon: 'fab fa-node-js' },---
+                // ---{ name: 'Tailwind CSS', level: 98, icon: 'fas fa-wind' },
+                // ---{ name: 'Tailw{ name: 'MongoDB & SQL', level: 70, icon: 'fas fa-database' }
+            ];
+
+            const projectsData = [
+            {
+                    title: 'Personal Portfolio Website',
+                    image: 'https://placehold.co/600x400/1F2937/3B82F6?text=Project+1',
+                    description: 'The very portfolio you are looking at! A single-page application built with modern web technologies to showcase my skills and projects, featuring smooth animations and a particle background.',
+                    tags: ['HTML', 'CSS', 'JavaScript'],
+                    liveUrl: 'index.html',
+                    repoUrl: '#'
+                },
+                {
+                    title: 'Personal Portfolio Website',
+                    image: 'https://placehold.co/600x400/1F2937/3B82F6?text=Project+2',
+                    description: 'The very portfolio you are looking at! A single-page application built with modern web technologies to showcase my skills and projects, featuring smooth animations and a particle background.',
+                    tags: ['HTML', 'CSS', 'JavaScript'],
+                    liveUrl: 'index.html',
+                    repoUrl: '#'
+                },
+                {
+                    title: 'Personal Portfolio Website',
+                    image: 'https://placehold.co/600x400/1F2937/3B82F6?text=Project+3',
+                    description: 'The very portfolio you are looking at! A single-page application built with modern web technologies to showcase my skills and projects, featuring smooth animations and a particle background.',
+                    tags: ['HTML', 'CSS', 'JavaScript'],
+                    liveUrl: 'index.html',
+                    repoUrl: '#'
+                },
+            ];
+            
+            const servicesData = [
+                { icon: 'fas fa-laptop-code', title: 'Web Development', description: 'Creating responsive, high-performance websites from the ground up using modern technologies.' },
+                { icon: 'fas fa-mobile-alt', title: 'Responsive Design', description: 'Ensuring your website looks and works perfectly on all devices, from desktops to smartphones.' },
+                { icon: 'fas fa-palette', title: 'UI/UX Design', description: 'Designing intuitive and engaging user interfaces that provide an excellent user experience.' },
+                { icon: 'fas fa-rocket', title: 'Performance Optimization', description: 'Improving website speed and performance for a better user experience and SEO ranking.' },
+                { icon: 'fas fa-cogs', title: 'API Integration', description: 'Connecting your website to third-party services and APIs to extend its functionality.' },
+                { icon: 'fas fa-server', title: 'Backend Development', description: 'Building robust and scalable server-side logic and databases for your applications.' }
+            ];
+
+
+            // --- DYNAMIC CONTENT RENDERING ---
+            const skillsContainer = document.getElementById('skills-container');
+            skillsData.forEach(skill => {
+                const skillElement = document.createElement('div');
+                skillElement.innerHTML = `
+                    <div class="flex items-center mb-2">
+                        <i class="${skill.icon} text-blue-400 mr-3 text-xl"></i>
+                        <span class="font-bold">${skill.name}</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-4">
+                        <div class="skill-bar-fill bg-blue-500 h-4 rounded-full" data-level="${skill.level}" style="width: 0%;"></div>
+                    </div>
+                `;
+                skillsContainer.appendChild(skillElement);
+            });
+            
+            const projectsGrid = document.getElementById('projects-grid');
+            projectsData.forEach((project, index) => {
+                const projectCard = document.createElement('div');
+                projectCard.className = 'project-card bg-gray-800 rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 cursor-pointer';
+                projectCard.setAttribute('data-aos', 'fade-up');
+                projectCard.setAttribute('data-aos-delay', (index % 3) * 100);
+                projectCard.setAttribute('data-index', index);
+                projectCard.innerHTML = `
+                    <div class="relative">
+                        <img src="${project.image}" alt="${project.title}" class="w-full h-56 object-cover">
+                        <div class="overlay absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4">
+                            <div class="text-center">
+                                <h3 class="text-xl font-bold mb-2">${project.title}</h3>
+                                <p class="text-gray-300">Click to see details</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                projectsGrid.appendChild(projectCard);
+            });
+
+            const servicesGrid = document.getElementById('services-grid');
+            servicesData.forEach((service, index) => {
+                const serviceElement = document.createElement('div');
+                serviceElement.className = 'bg-gray-800 p-8 rounded-lg shadow-xl transform hover:-translate-y-2 transition-transform duration-300';
+                serviceElement.setAttribute('data-aos', 'fade-up');
+                serviceElement.setAttribute('data-aos-delay', index * 100);
+                serviceElement.innerHTML = `
+                    <i class="${service.icon} fa-3x mb-4 text-blue-500"></i>
+                    <h3 class="text-2xl font-bold mb-3">${service.title}</h3>
+                    <p class="text-gray-400">${service.description}</p>
+                `;
+                servicesGrid.appendChild(serviceElement);
+            });
+
+
+            // --- ANIMATIONS & INTERACTIONS ---
+
+            // Initialize AOS
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 50,
+            });
+
+            // Particles.js configuration
+            particlesJS('particles-js', {
+                "particles": {
+                    "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                    "color": { "value": "#3B82F6" },
+                    "shape": { "type": "circle", "stroke": { "width": 0, "color": "#000000" } },
+                    "opacity": { "value": 0.5, "random": false, "anim": { "enable": false } },
+                    "size": { "value": 3, "random": true, "anim": { "enable": false } },
+                    "line_linked": { "enable": true, "distance": 150, "color": "#3B82F6", "opacity": 0.4, "width": 1 },
+                    "move": { "enable": true, "speed": 6, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+                    "modes": { "repulse": { "distance": 100, "duration": 0.4 }, "push": { "particles_nb": 4 } }
+                },
+                "retina_detect": true
+            });
+
+            // Mobile nav toggle
+            const navToggle = document.getElementById('nav-toggle');
+            const navContent = document.getElementById('nav-content');
+            navToggle.addEventListener('click', function() {
+                navContent.classList.toggle('hidden');
+            });
+
+            // Header scroll effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            });
+            
+            // Active nav link on scroll
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
+            
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('text-white', 'font-bold');
+                            link.classList.add('text-gray-300');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('text-white', 'font-bold');
+                                link.classList.remove('text-gray-300');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+
+            // Skills bar animation
+            const skillsObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const skillBars = entry.target.querySelectorAll('.skill-bar-fill');
+                        skillBars.forEach(bar => {
+                            const level = bar.getAttribute('data-level');
+                            bar.style.width = `${level}%`;
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            skillsObserver.observe(document.getElementById('skills-container'));
+
+            // Project Modal Logic
+            const modal = document.getElementById('project-modal');
+            const modalContent = document.getElementById('modal-content');
+            const modalClose = document.getElementById('modal-close');
+            const modalImage = document.getElementById('modal-image');
+            const modalTitle = document.getElementById('modal-title');
+            const modalTags = document.getElementById('modal-tags');
+            const modalDescription = document.getElementById('modal-description');
+            const modalLiveLink = document.getElementById('modal-live-link');
+            const modalRepoLink = document.getElementById('modal-repo-link');
+
+            projectsGrid.addEventListener('click', function(e) {
+                const card = e.target.closest('.project-card');
+                if (card) {
+                    const projectIndex = card.getAttribute('data-index');
+                    const project = projectsData[projectIndex];
+
+                    modalImage.src = project.image;
+                    modalTitle.textContent = project.title;
+                    modalDescription.textContent = project.description;
+                    modalLiveLink.href = project.liveUrl;
+                    modalRepoLink.href = project.repoUrl;
+                    
+                    modalTags.innerHTML = '';
+                    project.tags.forEach(tag => {
+                        const tagEl = document.createElement('span');
+                        tagEl.className = 'inline-block bg-blue-500/20 text-blue-300 rounded-full px-3 py-1 text-sm font-semibold mr-2 mb-2';
+                        tagEl.textContent = tag;
+                        modalTags.appendChild(tagEl);
+                    });
+                    
+                    modal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+                }
+            });
+
+            const closeModal = () => {
+                modalContent.setAttribute('data-aos', 'zoom-out');
+                AOS.refresh();
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    document.body.style.overflow = '';
+                    modalContent.setAttribute('data-aos', 'zoom-in'); // Reset for next open
+                }, 500);
+            };
+
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Contact Form (Frontend only submission alert)
+            document.getElementById('contact-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! Get back to you soon.');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
